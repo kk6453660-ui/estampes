@@ -3,7 +3,7 @@
  
 .tagline{font-size:18px;margin-top:0}.purpose{border-top:1px solid var(--line);padding:11px 0 14px}.purpose summary{color:var(--gold);cursor:pointer}.purpose[open] p{margin-top:12px}.reading{margin:0 0 16px}.reading h4{color:var(--gold);margin:0 0 2px;font-size:16px}.reading p{margin-top:2px}.detail h3:not(:first-of-type){margin-top:21px}.detail #age{font-weight:600}.related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.related button{display:flex;flex-direction:column;text-align:left;padding:5px;border-radius:8px;min-width:0;overflow-wrap:anywhere}.related img{width:100%;height:82px;object-fit:contain;background:#0b0d0c;border-radius:5px}.related strong,.related small{padding:2px 4px;line-height:1.45}.related strong{font-size:13px}.related small{font-size:12px}.compact{font-size:13px;color:var(--muted)}@media(min-width:741px){figure{position:sticky;top:14px}}
 select {max-width:min(100%,270px)} .controls label {max-width:100%}
-.tabs{margin:0 0 17px}.tabs [aria-pressed=true]{background:#302c23}.emotion-groups{display:grid;gap:6px}.emotion-group{border:1px solid var(--line);border-radius:8px;padding:6px 9px}.emotion-group summary,.visual-tags summary,.private-help summary{cursor:pointer;color:var(--gold);min-height:28px}.emotion-group summary small{font-size:12px;margin:0 .4em}.emotion-group .choices{padding:8px 0 3px}.emotion-group button{font-size:14px}.journal-field{margin-top:8px}.journal-field span{font-size:.8em}.experience textarea,.experience input:not([type=file]){font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;max-width:100%}.experience textarea{width:100%;resize:vertical}.experience select{max-width:100%}.visual-tags{margin-top:8px}.private-room{max-width:900px;margin:0 auto}.diary-card,.exhibition{border-top:1px solid var(--line);padding:14px 0}.diary-card h3,.exhibition h3{margin:.15em 0}.diary-card p,.exhibition p{margin:.2em 0 .65em;overflow-wrap:anywhere}.diary-note{white-space:pre-wrap}.diary-card .nav,.exhibition .nav{margin:5px 0 12px}.gate{border-left:2px solid var(--line);padding:0 0 0 12px;margin:0 0 13px}.gate h4{margin:0;color:var(--gold)}.gate p{margin:3px 0}.mini-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.mini-cards article{border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}.mini-cards img{height:100px;background:#0b0d0c;object-fit:contain}.mini-cards button{margin:5px 4px 0 0;font-size:13px}.private-help{margin-top:15px}.import-label{flex-wrap:wrap}.import-label input{max-width:100%}.storage-status{min-height:1.5em;margin-top:8px}.accent{border-color:var(--gold);color:var(--gold)}.now-viewing{color:var(--gold)}
+.tabs{margin:0 0 17px}.tabs [aria-pressed=true]{background:#302c23}.emotion-groups{display:grid;gap:6px}.emotion-group{border:1px solid var(--line);border-radius:8px;padding:6px 9px}.emotion-group summary,.visual-tags summary,.private-help summary{cursor:pointer;color:var(--gold);min-height:28px}.emotion-group summary small{font-size:12px;margin:0 .4em}.emotion-group legend{color:var(--gold);padding:0 .3em}.emotion-group .choices{padding:8px 0 3px}.emotion-group button{font-size:14px}.journal-field{margin-top:8px}.journal-field span{font-size:.8em}.experience textarea,.experience input:not([type=file]){font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 10px;max-width:100%}.experience textarea{width:100%;resize:vertical}.experience select{max-width:100%}.visual-tags{margin-top:8px}.private-room{max-width:900px;margin:0 auto}.diary-card,.exhibition{border-top:1px solid var(--line);padding:14px 0}.diary-card h3,.exhibition h3{margin:.15em 0}.diary-card p,.exhibition p{margin:.2em 0 .65em;overflow-wrap:anywhere}.diary-note{white-space:pre-wrap}.diary-card .nav,.exhibition .nav{margin:5px 0 12px}.gate{border-left:2px solid var(--line);padding:0 0 0 12px;margin:0 0 13px}.gate h4{margin:0;color:var(--gold)}.gate p{margin:3px 0}.mini-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}.mini-cards article{border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}.mini-cards img{height:100px;background:#0b0d0c;object-fit:contain}.mini-cards button{margin:5px 4px 0 0;font-size:13px}.private-help{margin-top:15px}.import-label{flex-wrap:wrap}.import-label input{max-width:100%}.storage-status{min-height:1.5em;margin-top:8px}.accent{border-color:var(--gold);color:var(--gold)}.now-viewing{color:var(--gold)}
 @media(max-width:470px){.emotion-group summary small{display:block;margin:0 0 0 1em}.experience{padding:14px}.tabs button,.nav button{padding-left:8px;padding-right:8px}.mini-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .postcard-controls{align-items:baseline}
 .ess-card{background:#15221e;color:#f5eddc;border:1px solid #43534a;border-radius:22px;padding:clamp(14px,4vw,26px);max-width:660px;margin:1.2rem auto;text-align:center;box-shadow:0 12px 34px #20282025}
@@ -161,8 +161,8 @@ function displayTags(){
  for(const b of by('choices').querySelectorAll('button'))b.setAttribute('aria-pressed',String(selected.has(b.textContent)));
 }
 for(const [label,opts] of groups){
- const box=add('details'), head=add('summary',label+' '), row=add('div');
- box.className='emotion-group';row.className='choices';head.append(add('small',opts.join('・')));box.append(head);
+ const box=add('fieldset'), head=add('legend',label), row=add('div');
+ box.className='emotion-group';row.className='choices';box.append(head);
  for(const v of opts)row.append(button(v,()=>{selected.has(v)?selected.delete(v):selected.add(v);displayTags();}));
  box.append(row);by('choices').append(box);
 }
@@ -655,7 +655,7 @@ by('localWarn').hidden=local;resetDeck();setTab('gallery');
         both = a.filter(x => b.includes(x)), onlyA = a.filter(x => !b.includes(x)), onlyB = b.filter(x => !a.includes(x));
       const card = node('article', null, 'diary-card');
       const thumb=node('img',null,'pair-thumb');thumb.src=WORKS[work].image;thumb.alt=WORKS[work].alt;thumb.loading='lazy';
-      card.append(node('h3', WORKS[work].title),thumb, node('p', '共に選んだ言葉：'+format(both)),node('p','1人目だけ：'+format(onlyA)),node('p','2人目だけ：'+format(onlyB)));
+      card.append(node('h3', WORKS[work].title),node('p',WORKS[work].artist,'hint'),thumb, node('p', '共に選んだ言葉：'+format(both)),node('p','1人目だけ：'+format(onlyA)),node('p','2人目だけ：'+format(onlyB)));
       parts.append(card);
     });
     return parts;
@@ -667,7 +667,7 @@ by('localWarn').hidden=local;resetDeck();setTab('gallery');
     host.replaceChildren(title);
     if (stage === 'ready') {
       const steps=node('ol',null,'pair-steps');
-      ['あなたが絵を見て、印象を選びます。',onWeb()?'回答後の参加リンクを、LINEやSNSなどで共有します。':'回答後の参加コードを、同じHTMLを持っている人に送ります。',onWeb()?'リンクを開いた人は同じ絵に答え、あなたとの感じ方の違いを見られます。':'相手は「受け取った参加コード・結果コードを開く」に貼り付け、同じ絵に答えます。'].forEach(t=>steps.append(node('li',t)));
+      ['まず絵だけを見て、印象を選びます。作品名と画家名は比較結果で初めて表示します。',onWeb()?'回答後の参加リンクを、LINEやSNSなどで共有します。':'回答後の参加コードを、同じHTMLを持っている人に送ります。',onWeb()?'リンクを開いた人は同じ絵に答え、あなたとの感じ方の違いを見られます。':'相手は「受け取った参加コード・結果コードを開く」に貼り付け、同じ絵に答えます。'].forEach(t=>steps.append(node('li',t)));
       const controls=node('div',null,'nav pair-start-controls');
       const quick=action('まずは3作品で始める',()=>startRound(3));quick.className='accent';
       controls.append(quick,action('10作品で始める',()=>startRound(10)));
@@ -678,7 +678,7 @@ by('localWarn').hidden=local;resetDeck();setTab('gallery');
       host.append(node('p','あなたの鑑賞が終わりました。相手はこの絵を同じ順番で見ます。'),sharePanel('invite'),action('新しく始める',resetRound));
     } else if (stage === 'invited') {
       const join=action('同じ'+deck.length+'作品を見て答える',()=>begin(1));join.className='accent';
-      host.append(node('h3','同じ絵、違う見方'),node('p','招待した人が見た'+deck.length+'作品です。あなたの印象を選ぶと、最後に2人の感じ方を比べられます。回答は相手に自動では送られません。'),join);
+      host.append(node('h3','同じ絵、違う見方'),node('p','招待した人が見た'+deck.length+'作品です。作品名と画家名は伏せたまま答えます。最後に、作品情報と2人の感じ方を見られます。回答は相手に自動では送られません。'),join);
     } else if (stage === 'reveal-ready') {
       host.append(node('p','すべての作品を見終わりました。相手と同じ言葉を選んだ絵、違う見方をした絵を見てみましょう。'),action('2人の答えを見比べる',()=>{stage='result';rerender();}));
     } else if (stage === 'result') {
@@ -686,9 +686,9 @@ by('localWarn').hidden=local;resetDeck();setTab('gallery');
     } else {
       const w = WORKS[deck[cursor]];
       const fig = node('figure',null,'pair-art'), picture=node('img');
-      picture.src=w.image; picture.alt=w.alt || w.title;
+      picture.src=w.image; picture.alt='鑑賞する作品 '+(cursor+1)+' / '+deck.length;
       picture.style.cssText='display:block;max-width:100%;max-height:60vh;object-fit:contain;margin-inline:auto';
-      fig.append(picture,node('figcaption',w.title+' ｜ '+w.artist)); host.append(fig);
+      fig.append(picture); host.append(fig);
       const label=node('p','今の印象をいくつでも選んでください。選ばずに進むこともできます。'), chosenLine=node('p','選択：なし');
       chosenLine.setAttribute('aria-live','polite');
       host.append(label, chosenLine);
